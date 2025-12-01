@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BoredMe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>BoredMe</h1>
+    
+    <div class="screen" id="homeScreen">
+      <button onclick="showScreen('affirmationScreen')">Daily Affirmations</button>
+      <button onclick="showScreen('gamesScreen')">Fun Games</button>
+      <button onclick="showScreen('diaryScreen')">Secret Diary</button>
+      <button onclick="showScreen('speechScreen')">Speech Analysis</button>
+    </div>
+    
+    <!-- Affirmation Screen -->
+    <div class="screen" id="affirmationScreen">
+      <h2>Daily Affirmation</h2>
+      <p id="affirmationText">Click below to see your affirmation!</p>
+      <button onclick="showAffirmation()">Show Affirmation</button>
+      <button onclick="showScreen('homeScreen')">Back</button>
+    </div>
+    
+    <!-- Games Screen -->
+    <div class="screen" id="gamesScreen">
+      <h2>Fun Game: Speak Confidently</h2>
+      <p id="gameSentence">Click next to get a sentence</p>
+      <button onclick="nextSentence()">Next Sentence</button>
+      <button onclick="showScreen('homeScreen')">Back</button>
+    </div>
+    
+    <!-- Diary Screen -->
+    <div class="screen" id="diaryScreen">
+      <h2>Secret Diary</h2>
+      <textarea id="diaryText" placeholder="Write your thoughts here..."></textarea>
+      <button onclick="saveDiary()">Save</button>
+      <button onclick="clearDiary()">Clear</button>
+      <p id="diaryStatus"></p>
+      <button onclick="showScreen('homeScreen')">Back</button>
+    </div>
+    
+    <!-- Speech Analysis Screen -->
+    <div class="screen" id="speechScreen">
+      <h2>Speech Analysis</h2>
+      <button onclick="startListening()">Start Speaking</button>
+      <p><strong>Your Speech:</strong> <span id="speechText"></span></p>
+      <button onclick="analyzeSpeech()">Analyze</button>
+      <p id="speechAnalysis"></p>
+      <button onclick="showScreen('homeScreen')">Back</button>
+    </div>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
